@@ -1,0 +1,116 @@
+.container {
+  min-height: 100vh;
+  padding: 80px 40px 40px;
+  background: #0a0a0f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.glass {
+  width: 60px;
+  height: 70px;
+  margin: 0 auto 12px;
+  position: relative;
+}
+
+.glassTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.glassBody {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  right: 5px;
+  bottom: 0;
+  border: 2px solid;
+  border-top: none;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.liquid {
+  position: absolute;
+  bottom: 2px;
+  left: 7px;
+  right: 7px;
+  height: 60%;
+  opacity: 0.8;
+}
+
+.drinkName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  text-align: center;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.price {
+  font-family: monospace;
+  font-size: 11px;
+  color: #ccff00;
+  text-align: center;
+  text-shadow: 0 0 5px #ccff0066;
+}
+
+.detail {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid;
+  padding: 24px 40px;
+  max-width: 500px;
+  text-align: center;
+  z-index: 20;
+}
+
+.detail h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-family: monospace;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.ingredients {
+  font-family: monospace;
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  z-index: 3;
+}

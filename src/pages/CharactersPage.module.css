@@ -1,0 +1,87 @@
+.container {
+  min-height: 100vh;
+  padding: 80px 40px 40px;
+  background: #0a0a0f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.avatar {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.charName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #bf00ff;
+  text-align: center;
+  text-shadow: 0 0 8px #bf00ff88;
+  margin-bottom: 6px;
+}
+
+.charRole {
+  font-family: monospace;
+  font-size: 10px;
+  color: #666;
+  text-align: center;
+}
+
+.dialogue {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid #bf00ff;
+  padding: 20px 30px;
+  max-width: 550px;
+  width: 90%;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 30px #bf00ff33;
+}
+
+.dialogueAvatar {
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.dialogueContent {
+  flex: 1;
+}
+
+.dialogueName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.dialogueText {
+  font-family: monospace;
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.dialogueHint {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #bf00ff66;
+  margin-top: 8px;
+}

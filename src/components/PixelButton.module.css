@@ -1,0 +1,20 @@
+.btn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  padding: 12px 24px;
+  border: 2px solid;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.2s ease;
+  image-rendering: pixelated;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}

@@ -1,0 +1,57 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 2px solid #00f0ff33;
+  backdrop-filter: blur(10px);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 10px;
+  color: #00f0ff88;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.2s;
+  padding: 4px 8px;
+}
+
+.link:hover {
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+.active {
+  color: #ff0080;
+  text-shadow: 0 0 10px #ff0080;
+  border-bottom: 2px solid #ff0080;
+}
+
+.langBtn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 10px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #bf00ff;
+  color: #bf00ff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.langBtn:hover {
+  background: #bf00ff;
+  color: #000;
+}
