@@ -1,0 +1,36 @@
+.container {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.toast {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #00f0ff;
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid #00f0ff44;
+  padding: 12px 18px;
+  text-shadow: 0 0 5px #00f0ff66;
+  box-shadow: 0 0 20px #00f0ff22;
+  cursor: pointer;
+  pointer-events: auto;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .container {
+    right: 10px;
+    left: 10px;
+  }
+  .toast {
+    font-size: 10px;
+    max-width: 100%;
+  }
+}

@@ -114,3 +114,24 @@
 .actionBtn:active {
   background: rgba(255, 0, 128, 0.5);
 }
+
+/* Stage music indicator */
+.stageIndicator {
+  position: fixed;
+  top: 80px;
+  right: 30px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #bf00ff;
+  text-shadow: 0 0 10px #bf00ff;
+  padding: 10px 20px;
+  border: 1px solid #bf00ff44;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}

@@ -13,6 +13,8 @@ const navItems = [
 
 export default function Navbar() {
   const { lang, setLang } = useAppStore();
+  const setTerminalOpen = useAppStore((s) => s.setTerminalOpen);
+  const unlockedAchievements = useAppStore((s) => s.unlockedAchievements);
   const location = useLocation();
 
   return (
@@ -28,12 +30,24 @@ export default function Navbar() {
           </Link>
         ))}
       </div>
-      <button
-        className={styles.langBtn}
-        onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
-      >
-        {lang === 'zh' ? 'EN' : '中'}
-      </button>
+      <div className={styles.actions}>
+        <button
+          className={styles.termBtn}
+          onClick={() => setTerminalOpen(true)}
+          title="Terminal (`,)"
+        >
+          &gt;_
+        </button>
+        {unlockedAchievements.length > 0 && (
+          <span className={styles.achBadge}>🏆 {unlockedAchievements.length}</span>
+        )}
+        <button
+          className={styles.langBtn}
+          onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+        >
+          {lang === 'zh' ? 'EN' : '中'}
+        </button>
+      </div>
     </nav>
   );
 }

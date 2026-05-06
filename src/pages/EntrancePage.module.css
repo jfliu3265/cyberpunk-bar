@@ -40,6 +40,19 @@
   }
 }
 
+/* NPC shadow */
+.npcShadow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 180px;
+  background: linear-gradient(transparent, #00000088 30%, #00000044);
+  clip-path: polygon(30% 0%, 70% 0%, 80% 100%, 20% 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
 /* Glitch effect */
 .glitchWrapper {
   position: relative;
@@ -95,6 +108,12 @@
   border: 3px solid #bf00ff;
   position: relative;
   box-shadow: 0 0 30px #bf00ff44;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.doorFrame:hover {
+  box-shadow: 0 0 50px #bf00ff88;
 }
 
 .doorSign {
@@ -129,4 +148,89 @@
 @keyframes doorPulse {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
+}
+
+.knockHint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: monospace;
+  font-size: 10px;
+  color: #bf00ff88;
+  white-space: nowrap;
+}
+
+/* Password panel */
+.passwordPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 30px;
+  border: 2px solid #bf00ff44;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.passwordLabel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #bf00ff;
+  text-shadow: 0 0 8px #bf00ff66;
+}
+
+.passwordRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.passwordInput {
+  width: 120px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #bf00ff44;
+  color: #bf00ff;
+  font-family: monospace;
+  font-size: 16px;
+  padding: 8px 12px;
+  text-align: center;
+  outline: none;
+  letter-spacing: 4px;
+  transition: border-color 0.2s;
+}
+
+.passwordInput:focus {
+  border-color: #bf00ff;
+  box-shadow: 0 0 10px #bf00ff33;
+}
+
+.passwordError {
+  border-color: #ff0040;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.passwordHint {
+  font-family: monospace;
+  font-size: 11px;
+  color: #666;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .passwordPanel {
+    padding: 16px 20px;
+  }
 }
