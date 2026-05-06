@@ -33,13 +33,13 @@
 
 .entryTitle {
   font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
+  font-size: 15px;
   flex: 1;
   letter-spacing: 2px;
 }
 
 .entryArrow {
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .entryBody {
@@ -48,7 +48,7 @@
 
 .entryText {
   font-family: monospace;
-  font-size: 13px;
+  font-size: 16px;
   color: #aaa;
   line-height: 1.8;
   margin-top: 16px;

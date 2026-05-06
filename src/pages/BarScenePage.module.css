@@ -29,7 +29,7 @@
 
 .hint {
   font-family: 'Press Start 2P', monospace;
-  font-size: 12px;
+  font-size: 16px;
   color: #ff0080;
   text-shadow: 0 0 10px #ff0080;
   min-height: 20px;
@@ -37,20 +37,80 @@
 
 .controls {
   font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
+  font-size: 11px;
   color: #00f0ff66;
   letter-spacing: 1px;
 }
 
-.scanlines {
+/* Touch controls (mobile only) */
+.touchControls {
+  display: none;
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.05) 2px,
-    rgba(0, 0, 0, 0.05) 4px
-  );
-  z-index: 4;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 15;
+}
+
+@media (max-width: 768px) or (pointer: coarse) {
+  .touchControls {
+    display: flex;
+  }
+  .hud {
+    bottom: 160px;
+  }
+}
+
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dpadRow {
+  display: flex;
+  gap: 4px;
+}
+
+.dpadBtn {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 240, 255, 0.15);
+  border: 2px solid #00f0ff44;
+  color: #00f0ff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.dpadBtn:active {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+.actionBtn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 0, 128, 0.2);
+  border: 2px solid #ff008088;
+  color: #ff0080;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  align-self: flex-end;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.actionBtn:active {
+  background: rgba(255, 0, 128, 0.5);
 }

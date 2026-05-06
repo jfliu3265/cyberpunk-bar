@@ -1,20 +1,23 @@
 import { Howl } from 'howler';
 
-const sounds: Record<string, Howl> = {};
+let currentBgm: Howl | null = null;
 
 export function playBgm(name: string) {
   stopBgm();
-  const howl = new Howl({
+  currentBgm = new Howl({
     src: [`/audio/${name}.mp3`],
     loop: true,
     volume: 0.4,
   });
-  sounds[name] = howl;
-  howl.play();
+  currentBgm.play();
 }
 
 export function stopBgm() {
-  Object.values(sounds).forEach((h) => h.stop());
+  if (currentBgm) {
+    currentBgm.stop();
+    currentBgm.unload();
+    currentBgm = null;
+  }
 }
 
 export function playSfx(name: string) {
@@ -23,4 +26,5 @@ export function playSfx(name: string) {
     volume: 0.6,
   });
   howl.play();
+  howl.on('end', () => howl.unload());
 }

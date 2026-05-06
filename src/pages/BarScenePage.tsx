@@ -1,5 +1,6 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Scanlines from '../components/Scanlines';
 import styles from './BarScenePage.module.css';
 
 interface Position {
@@ -28,6 +29,28 @@ const SCENE_OBJECTS: SceneObject[] = [
   { x: 400, y: 280, w: 100, h: 10, color: '#00f0ff', label: 'NEON-2', type: 'neon' },
 ];
 
+function checkProximity(p: Position) {
+  for (const obj of SCENE_OBJECTS) {
+    const dx = p.x - (obj.x + obj.w / 2);
+    const dy = p.y - (obj.y + obj.h / 2);
+    if (Math.abs(dx) < obj.w / 2 + 30 && Math.abs(dy) < obj.h / 2 + 30) {
+      return obj;
+    }
+  }
+  return null;
+}
+
+function getHint(obj: SceneObject | null): string {
+  if (!obj) return '';
+  switch (obj.type) {
+    case 'door': return 'EXIT →';
+    case 'bar': return '[E] DRINKS MENU';
+    case 'stage': return '♪ MUSIC STAGE';
+    case 'table': return 'OCCUPIED';
+    case 'neon': return '✧ NEON SIGN';
+  }
+}
+
 export default function BarScenePage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [playerPos, setPlayerPos] = useState<Position>({ x: 380, y: 450 });
@@ -48,14 +71,15 @@ export default function BarScenePage() {
     canvas.width = 800;
     canvas.height = 500;
 
+    let running = true;
+
     const draw = () => {
+      if (!running) return;
       const p = posRef.current;
 
-      // Background
       ctx.fillStyle = '#0a0a0f';
       ctx.fillRect(0, 0, 800, 500);
 
-      // Floor grid
       ctx.strokeStyle = '#00f0ff11';
       ctx.lineWidth = 1;
       for (let x = 0; x < 800; x += 40) {
@@ -71,7 +95,6 @@ export default function BarScenePage() {
         ctx.stroke();
       }
 
-      // Scene objects
       for (const obj of SCENE_OBJECTS) {
         ctx.fillStyle = obj.color;
         ctx.fillRect(obj.x, obj.y, obj.w, obj.h);
@@ -90,25 +113,19 @@ export default function BarScenePage() {
         ctx.fillText(obj.label, obj.x + obj.w / 2, obj.y + obj.h / 2 + 4);
       }
 
-      // Player (pixel character)
       const px = Math.round(p.x);
       const py = Math.round(p.y);
 
-      // Body
       ctx.fillStyle = '#00f0ff';
       ctx.fillRect(px - 6, py - 16, 12, 16);
-      // Head
       ctx.fillStyle = '#ffcc88';
       ctx.fillRect(px - 4, py - 22, 8, 6);
-      // Eyes (pixel)
       ctx.fillStyle = '#ff0080';
       ctx.fillRect(px - 3, py - 20, 2, 2);
       ctx.fillRect(px + 1, py - 20, 2, 2);
-      // Legs
       ctx.fillStyle = '#1a1a3e';
       ctx.fillRect(px - 5, py, 4, 6);
       ctx.fillRect(px + 1, py, 4, 6);
-      // Glow
       ctx.shadowColor = '#00f0ff';
       ctx.shadowBlur = 10;
       ctx.fillStyle = 'transparent';
@@ -118,66 +135,45 @@ export default function BarScenePage() {
       requestAnimationFrame(draw);
     };
 
-    const animId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animId);
+    requestAnimationFrame(draw);
+    return () => { running = false; };
   }, []);
+
+  const movePlayer = useCallback((dx: number, dy: number) => {
+    const p = {
+      x: Math.max(20, Math.min(780, posRef.current.x + dx)),
+      y: Math.max(50, Math.min(480, posRef.current.y + dy)),
+    };
+    setPlayerPos(p);
+    posRef.current = p;
+    setInteractHint(getHint(checkProximity(p)));
+  }, []);
+
+  const interact = useCallback(() => {
+    const obj = checkProximity(posRef.current);
+    if (!obj) return;
+    if (obj.type === 'bar') navigate('/drinks');
+    if (obj.type === 'door') navigate('/');
+  }, [navigate]);
 
   useEffect(() => {
     const speed = 5;
-    const keys = new Set<string>();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      keys.add(e.key);
-      const p = { ...posRef.current };
-      let moved = false;
+      let dx = 0, dy = 0;
+      if (e.key === 'ArrowUp' || e.key === 'w') dy = -speed;
+      else if (e.key === 'ArrowDown' || e.key === 's') dy = speed;
+      else if (e.key === 'ArrowLeft' || e.key === 'a') dx = -speed;
+      else if (e.key === 'ArrowRight' || e.key === 'd') dx = speed;
+      else if (e.key === 'e' || e.key === 'E') { interact(); return; }
+      else return;
 
-      if (e.key === 'ArrowUp' || e.key === 'w') { p.y = Math.max(50, p.y - speed); moved = true; }
-      if (e.key === 'ArrowDown' || e.key === 's') { p.y = Math.min(480, p.y + speed); moved = true; }
-      if (e.key === 'ArrowLeft' || e.key === 'a') { p.x = Math.max(20, p.x - speed); moved = true; }
-      if (e.key === 'ArrowRight' || e.key === 'd') { p.x = Math.min(780, p.x + speed); moved = true; }
-
-      if (moved) {
-        setPlayerPos(p);
-        posRef.current = p;
-
-        // Check proximity
-        let hint = '';
-        for (const obj of SCENE_OBJECTS) {
-          const dx = p.x - (obj.x + obj.w / 2);
-          const dy = p.y - (obj.y + obj.h / 2);
-          if (Math.abs(dx) < obj.w / 2 + 30 && Math.abs(dy) < obj.h / 2 + 30) {
-            if (obj.type === 'door') hint = 'EXIT →';
-            else if (obj.type === 'bar') hint = '[E] DRINKS MENU';
-            else if (obj.type === 'stage') hint = '♪ MUSIC STAGE';
-            else if (obj.type === 'table') hint = 'OCCUPIED';
-            else if (obj.type === 'neon') hint = '✧ NEON SIGN';
-          }
-        }
-        setInteractHint(hint);
-      }
-
-      if (e.key === 'e' || e.key === 'E') {
-        const p2 = posRef.current;
-        for (const obj of SCENE_OBJECTS) {
-          const dx = p2.x - (obj.x + obj.w / 2);
-          const dy = p2.y - (obj.y + obj.h / 2);
-          if (Math.abs(dx) < obj.w / 2 + 30 && Math.abs(dy) < obj.h / 2 + 30) {
-            if (obj.type === 'bar') navigate('/drinks');
-            if (obj.type === 'door') navigate('/');
-          }
-        }
-      }
+      if (dx || dy) movePlayer(dx, dy);
     };
-
-    const onKeyUp = (e: KeyboardEvent) => keys.delete(e.key);
 
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
-    };
-  }, [navigate]);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [movePlayer, interact]);
 
   return (
     <div className={styles.container}>
@@ -186,7 +182,21 @@ export default function BarScenePage() {
         <div className={styles.hint}>{interactHint}</div>
         <div className={styles.controls}>WASD / 方向键 移动 · E 互动</div>
       </div>
-      <div className={styles.scanlines} />
+
+      {/* Mobile touch controls */}
+      <div className={styles.touchControls}>
+        <div className={styles.dpad}>
+          <button className={styles.dpadBtn} data-dir="up" onTouchStart={() => movePlayer(0, -5)} onMouseDown={() => movePlayer(0, -5)}>▲</button>
+          <div className={styles.dpadRow}>
+            <button className={styles.dpadBtn} data-dir="left" onTouchStart={() => movePlayer(-5, 0)} onMouseDown={() => movePlayer(-5, 0)}>◀</button>
+            <button className={styles.dpadBtn} data-dir="right" onTouchStart={() => movePlayer(5, 0)} onMouseDown={() => movePlayer(5, 0)}>▶</button>
+          </div>
+          <button className={styles.dpadBtn} data-dir="down" onTouchStart={() => movePlayer(0, 5)} onMouseDown={() => movePlayer(0, 5)}>▼</button>
+        </div>
+        <button className={styles.actionBtn} onTouchStart={interact} onClick={interact}>E</button>
+      </div>
+
+      <Scanlines />
     </div>
   );
 }

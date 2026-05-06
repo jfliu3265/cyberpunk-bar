@@ -78,7 +78,7 @@
 /* Subtitle */
 .subtitle {
   font-family: 'Press Start 2P', 'Courier New', monospace;
-  font-size: 12px;
+  font-size: 16px;
   color: #00f0ff88;
   letter-spacing: 2px;
 }
@@ -129,18 +129,4 @@
 @keyframes doorPulse {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
-}
-
-/* Scanlines overlay */
-.scanlines {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.1) 2px,
-    rgba(0, 0, 0, 0.1) 4px
-  );
-  z-index: 10;
 }

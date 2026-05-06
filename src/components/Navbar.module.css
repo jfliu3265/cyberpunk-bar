@@ -20,7 +20,7 @@
 
 .link {
   font-family: 'Press Start 2P', 'Courier New', monospace;
-  font-size: 10px;
+  font-size: 14px;
   color: #00f0ff88;
   text-decoration: none;
   text-transform: uppercase;
@@ -42,8 +42,8 @@
 
 .langBtn {
   font-family: 'Press Start 2P', 'Courier New', monospace;
-  font-size: 10px;
-  padding: 6px 12px;
+  font-size: 13px;
+  padding: 6px 14px;
   background: transparent;
   border: 1px solid #bf00ff;
   color: #bf00ff;

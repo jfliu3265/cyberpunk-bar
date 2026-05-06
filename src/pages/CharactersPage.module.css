@@ -24,7 +24,7 @@
 
 .charName {
   font-family: 'Press Start 2P', monospace;
-  font-size: 12px;
+  font-size: 16px;
   color: #bf00ff;
   text-align: center;
   text-shadow: 0 0 8px #bf00ff88;
@@ -33,7 +33,7 @@
 
 .charRole {
   font-family: monospace;
-  font-size: 10px;
+  font-size: 13px;
   color: #666;
   text-align: center;
 }
@@ -67,13 +67,13 @@
 
 .dialogueName {
   font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
+  font-size: 15px;
   margin-bottom: 8px;
 }
 
 .dialogueText {
   font-family: monospace;
-  font-size: 14px;
+  font-size: 17px;
   color: #ccc;
   line-height: 1.6;
   min-height: 40px;
@@ -81,7 +81,7 @@
 
 .dialogueHint {
   font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
+  font-size: 11px;
   color: #bf00ff66;
   margin-top: 8px;
 }

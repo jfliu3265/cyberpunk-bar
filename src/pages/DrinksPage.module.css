@@ -54,7 +54,7 @@
 
 .drinkName {
   font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
+  font-size: 14px;
   text-align: center;
   margin-bottom: 6px;
   letter-spacing: 1px;
@@ -62,7 +62,7 @@
 
 .price {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 14px;
   color: #ccff00;
   text-align: center;
   text-shadow: 0 0 5px #ccff0066;
@@ -83,13 +83,13 @@
 
 .detail h3 {
   font-family: 'Press Start 2P', monospace;
-  font-size: 14px;
+  font-size: 18px;
   margin-bottom: 12px;
 }
 
 .desc {
   font-family: monospace;
-  font-size: 13px;
+  font-size: 16px;
   color: #aaa;
   margin-bottom: 8px;
   line-height: 1.6;
@@ -97,20 +97,7 @@
 
 .ingredients {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 14px;
   color: #666;
   letter-spacing: 1px;
-}
-
-.scanlines {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
-  z-index: 3;
 }

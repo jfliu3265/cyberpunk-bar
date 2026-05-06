@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import NeonText from '../components/NeonText';
 import PixelButton from '../components/PixelButton';
+import Scanlines from '../components/Scanlines';
 import { useAppStore } from '../store/useAppStore';
 import { t } from '../systems/i18n';
 import styles from './EntrancePage.module.css';
@@ -10,18 +12,26 @@ export default function EntrancePage() {
   const navigate = useNavigate();
   const lang = useAppStore((s) => s.lang);
 
+  const drops = useMemo(() =>
+    Array.from({ length: 80 }, (_, i) => ({
+      key: i,
+      left: `${Math.random() * 100}%`,
+      animationDelay: `${Math.random() * 2}s`,
+      animationDuration: `${0.5 + Math.random() * 1}s`,
+    })), []);
+
   return (
     <div className={styles.container}>
       {/* Rain effect */}
       <div className={styles.rain}>
-        {Array.from({ length: 80 }).map((_, i) => (
+        {drops.map((d) => (
           <div
-            key={i}
+            key={d.key}
             className={styles.drop}
             style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              animationDuration: `${0.5 + Math.random() * 1}s`,
+              left: d.left,
+              animationDelay: d.animationDelay,
+              animationDuration: d.animationDuration,
             }}
           />
         ))}
@@ -77,8 +87,7 @@ export default function EntrancePage() {
           </PixelButton>
         </motion.div>
 
-        {/* Scanlines */}
-        <div className={styles.scanlines} />
+        <Scanlines />
       </motion.div>
     </div>
   );

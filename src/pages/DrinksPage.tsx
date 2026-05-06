@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PixelCard from '../components/PixelCard';
 import NeonText from '../components/NeonText';
+import Scanlines from '../components/Scanlines';
 import { useAppStore } from '../store/useAppStore';
 import { t } from '../systems/i18n';
 import { drinks } from '../data/drinks';
@@ -60,7 +61,7 @@ export default function DrinksPage() {
         )}
       </AnimatePresence>
 
-      <div className={styles.scanlines} />
+      <Scanlines />
     </div>
   );
 }
