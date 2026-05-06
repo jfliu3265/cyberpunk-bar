@@ -130,6 +130,8 @@ export default function BarScenePage() {
   const lang = useAppStore((s) => s.lang);
   const setBgmPlaying = useAppStore((s) => s.setBgmPlaying);
   const pushNotification = useAppStore((s) => s.pushNotification);
+  const setHasSatDown = useAppStore((s) => s.setHasSatDown);
+  const setHasSwitchedNeon = useAppStore((s) => s.setHasSwitchedNeon);
 
   const [interactHint, setInteractHint] = useState('');
   const [neonColors, setNeonColors] = useState(['#ff0080', '#00f0ff']);
@@ -435,6 +437,7 @@ export default function BarScenePage() {
         break;
       case 'stool':
         setSeatMode(true);
+        setHasSatDown();
         break;
       case 'neon':
         setNeonColors((prev) => {
@@ -443,6 +446,7 @@ export default function BarScenePage() {
           const ci = NEON_PALETTE.indexOf(next[i]);
           const newColor = NEON_PALETTE[(ci + 1) % NEON_PALETTE.length];
           next[i] = newColor;
+          setHasSwitchedNeon();
           pushNotification({
             textZh: `💡 霓虹灯已切换`,
             textEn: `💡 Neon light switched`,
@@ -452,7 +456,7 @@ export default function BarScenePage() {
         });
         break;
     }
-  }, [navigate, setBgmPlaying, pushNotification]);
+  }, [navigate, setBgmPlaying, pushNotification, setHasSatDown, setHasSwitchedNeon]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

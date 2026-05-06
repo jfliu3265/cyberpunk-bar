@@ -1,11 +1,12 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.85);
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(4px);
 }
 
 .panel {
@@ -15,7 +16,7 @@
   overflow-y: auto;
   background: rgba(0, 0, 0, 0.98);
   border: 2px solid #00f0ff44;
-  box-shadow: 0 0 40px #00f0ff22;
+  box-shadow: 0 0 40px #00f0ff22, 0 0 80px #bf00ff11;
   padding: 0;
 }
 
@@ -23,7 +24,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
+  padding: 14px 20px;
   border-bottom: 1px solid #00f0ff22;
   font-family: 'Press Start 2P', monospace;
   font-size: 12px;
@@ -40,6 +41,7 @@
   color: #00f0ff66;
   font-size: 16px;
   cursor: pointer;
+  transition: color 0.2s;
 }
 
 .closeBtn:hover {
@@ -63,24 +65,40 @@
 /* Overall progress */
 .progressBar {
   width: 100%;
-  height: 16px;
+  height: 18px;
   background: #111;
   border: 1px solid #00f0ff22;
   position: relative;
+  overflow: hidden;
 }
 
 .progressFill {
   height: 100%;
   background: linear-gradient(90deg, #ff0080, #bf00ff, #00f0ff);
-  transition: width 0.5s ease;
+}
+
+.progressBar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
 }
 
 .progressLabel {
   font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
+  font-size: 10px;
   color: #00f0ff;
   text-align: right;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 /* Stats grid */
@@ -94,9 +112,14 @@
 
 .stat {
   text-align: center;
-  padding: 8px;
+  padding: 10px 8px;
   border: 1px solid #00f0ff11;
   background: #0a0a0f;
+  transition: border-color 0.3s;
+}
+
+.stat:hover {
+  border-color: #00f0ff44;
 }
 
 .statValue {
@@ -113,6 +136,29 @@
   color: #666;
 }
 
+/* Secret discovery bar */
+.secretBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ff660022;
+  background: #0d0800;
+}
+
+.secretLabel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #ff6600;
+  text-shadow: 0 0 8px #ff660044;
+}
+
+.secretValue {
+  font-family: monospace;
+  font-size: 14px;
+  color: #ff660088;
+}
+
 /* Category bars */
 .barRow {
   display: flex;
@@ -125,6 +171,7 @@
   height: 10px;
   background: #111;
   border: 1px solid #222;
+  overflow: hidden;
 }
 
 .barFill {
@@ -155,16 +202,33 @@
   border: 1px solid #222;
   background: #0a0a0f;
   transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.achCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #333;
+  transition: background 0.3s;
 }
 
 .achDone {
-  border-color: #bf00ff44;
   background: #0d0a14;
+}
+
+.achDone::before {
+  background: var(--rarity-color, #bf00ff);
 }
 
 .achIcon {
   font-size: 24px;
   flex-shrink: 0;
+  transition: filter 0.3s;
 }
 
 .achInfo {
@@ -177,15 +241,43 @@
   font-size: 10px;
   color: #bf00ff;
   margin-bottom: 4px;
-}
-
-.achDone .achName {
-  color: #ccff00;
-  text-shadow: 0 0 5px #ccff0044;
+  transition: color 0.3s;
 }
 
 .achDesc {
   font-family: monospace;
   font-size: 11px;
-  color: #666;
+  color: #555;
+  line-height: 1.4;
+}
+
+.achTime {
+  font-family: monospace;
+  font-size: 9px;
+  color: #444;
+  margin-top: 3px;
+}
+
+.achRarity {
+  font-size: 10px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  letter-spacing: -1px;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    width: 95%;
+    max-height: 90vh;
+  }
+  .statsGrid {
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  .section {
+    padding: 10px 14px;
+  }
+  .statValue {
+    font-size: 13px;
+  }
 }

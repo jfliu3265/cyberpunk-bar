@@ -5,24 +5,43 @@ import { drinks } from '../data/drinks';
 
 const STORAGE_KEY = 'cyberpunk-bar-state';
 
+export type AchievementRarity = 'common' | 'rare' | 'epic' | 'legendary';
+
 export interface Achievement {
   id: string;
   nameZh: string;
   nameEn: string;
   descZh: string;
   descEn: string;
+  hintZh: string;
+  hintEn: string;
   icon: string;
+  rarity: AchievementRarity;
+  secret?: boolean;
 }
 
+export const RARITY_COLORS: Record<AchievementRarity, string> = {
+  common: '#00f0ff',
+  rare: '#bf00ff',
+  epic: '#ccff00',
+  legendary: '#ff6600',
+};
+
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'first-drink', nameZh: '初来乍到', nameEn: 'First Round', descZh: '购买第一杯饮品', descEn: 'Buy your first drink', icon: '🍺' },
-  { id: 'drunkard', nameZh: '酒鬼', nameEn: 'Drunkard', descZh: '品尝所有普通饮品', descEn: 'Taste all regular drinks', icon: '🥴' },
-  { id: 'social', nameZh: '社交达人', nameEn: 'Social Butterfly', descZh: '与所有角色对话', descEn: 'Talk to all characters', icon: '🗣️' },
-  { id: 'connoisseur', nameZh: '鉴赏家', nameEn: 'Connoisseur', descZh: '解锁隐藏酒单', descEn: 'Unlock the secret menu', icon: '✨' },
-  { id: 'explorer', nameZh: '夜之城探索者', nameEn: 'Night City Explorer', descZh: '访问所有页面', descEn: 'Visit every page', icon: '🗺️' },
-  { id: 'high-roller', nameZh: '豪客', nameEn: 'High Roller', descZh: '单次消费超过 ₿80', descEn: 'Spend ₿80+ in one purchase', icon: '💰' },
-  { id: 'regular', nameZh: '常客', nameEn: 'Regular', descZh: '累计购买10杯饮品', descEn: 'Buy 10 drinks total', icon: '🏆' },
-  { id: 'polyglot', nameZh: '双语者', nameEn: 'Polyglot', descZh: '切换一次语言', descEn: 'Switch language once', icon: '🌐' },
+  { id: 'first-drink', nameZh: '初来乍到', nameEn: 'First Round', descZh: '购买第一杯饮品', descEn: 'Buy your first drink', hintZh: '去酒单页面购买任意饮品', hintEn: 'Buy any drink from the menu', icon: '🍺', rarity: 'common' },
+  { id: 'drunkard', nameZh: '酒鬼', nameEn: 'Drunkard', descZh: '品尝所有普通饮品', descEn: 'Taste all regular drinks', hintZh: '尝试购买每一种普通饮品', hintEn: 'Try every regular drink', icon: '🥴', rarity: 'rare' },
+  { id: 'social', nameZh: '社交达人', nameEn: 'Social Butterfly', descZh: '与所有角色对话', descEn: 'Talk to all characters', hintZh: '在酒吧和每个角色交谈', hintEn: 'Chat with every character', icon: '🗣️', rarity: 'rare' },
+  { id: 'connoisseur', nameZh: '鉴赏家', nameEn: 'Connoisseur', descZh: '解锁隐藏酒单', descEn: 'Unlock the secret menu', hintZh: '累计购买5杯饮品', hintEn: 'Buy 5 drinks total', icon: '✨', rarity: 'epic' },
+  { id: 'explorer', nameZh: '夜之城探索者', nameEn: 'Night City Explorer', descZh: '访问所有页面', descEn: 'Visit every page', hintZh: '浏览所有5个页面', hintEn: 'Browse all 5 pages', icon: '🗺️', rarity: 'common' },
+  { id: 'high-roller', nameZh: '豪客', nameEn: 'High Roller', descZh: '单次消费超过 ₿80', descEn: 'Spend ₿80+ in one purchase', hintZh: '购买价格较高的饮品', hintEn: 'Buy a more expensive drink', icon: '💰', rarity: 'rare' },
+  { id: 'regular', nameZh: '常客', nameEn: 'Regular', descZh: '累计购买10杯饮品', descEn: 'Buy 10 drinks total', hintZh: '累计购买10杯饮品', hintEn: 'Buy 10 drinks total', icon: '🏆', rarity: 'epic' },
+  { id: 'polyglot', nameZh: '双语者', nameEn: 'Polyglot', descZh: '切换一次语言', descEn: 'Switch language once', hintZh: '在导航栏切换中/英文', hintEn: 'Toggle language in the navbar', icon: '🌐', rarity: 'common' },
+  { id: 'knocker', nameZh: '叩门者', nameEn: 'The Knocker', descZh: '在入口处敲3次门', descEn: 'Knock on the door 3 times', hintZh: '反复点击入口的门', hintEn: 'Click the door repeatedly', icon: '🚪', rarity: 'rare', secret: true },
+  { id: 'password-cracker', nameZh: '破译者', nameEn: 'Code Breaker', descZh: '输入正确密码进入酒吧', descEn: 'Enter the correct password', hintZh: '敲3次门后输入密码', hintEn: 'Knock 3 times, then enter code', icon: '🔓', rarity: 'epic', secret: true },
+  { id: 'seat-warmer', nameZh: '常坐客', nameEn: 'Seat Warmer', descZh: '在吧台坐下', descEn: 'Sit at the bar counter', hintZh: '在酒吧场景找个凳子坐下', hintEn: 'Find a stool in the bar scene', icon: '🪑', rarity: 'common', secret: true },
+  { id: 'neon-artist', nameZh: '霓虹艺术家', nameEn: 'Neon Artist', descZh: '切换霓虹灯颜色', descEn: 'Switch the neon light color', hintZh: '在酒吧场景找到霓虹灯并交互', hintEn: 'Find and interact with neon signs', icon: '💡', rarity: 'common', secret: true },
+  { id: 'hidden-taste', nameZh: '禁忌之味', nameEn: 'Forbidden Taste', descZh: '购买一杯隐藏饮品', descEn: 'Buy a hidden drink', hintZh: '解锁隐藏酒单后购买', hintEn: 'Unlock and buy from the secret menu', icon: '🔬', rarity: 'epic', secret: true },
+  { id: 'master', nameZh: '夜之城之主', nameEn: 'Master of Night City', descZh: '解锁所有其他成就', descEn: 'Unlock all other achievements', hintZh: '完成所有其他成就', hintEn: 'Complete all other achievements', icon: '👑', rarity: 'legendary' },
 ];
 
 export const ALL_PAGES = ['/', '/bar', '/drinks', '/characters', '/world'];
@@ -64,6 +83,17 @@ interface AppState {
   progressOpen: boolean;
   setProgressOpen: (v: boolean) => void;
   langSwitched: boolean;
+  achievementTimes: Record<string, number>;
+  hasKnocked: boolean;
+  setHasKnocked: () => void;
+  hasEnteredPassword: boolean;
+  setHasEnteredPassword: () => void;
+  hasSatDown: boolean;
+  setHasSatDown: () => void;
+  hasSwitchedNeon: boolean;
+  setHasSwitchedNeon: () => void;
+  hasBoughtHidden: boolean;
+  setHasBoughtHidden: () => void;
 }
 
 function loadState(): Partial<AppState> {
@@ -86,6 +116,12 @@ function saveState(state: Partial<AppState>) {
       unlockedAchievements: state.unlockedAchievements,
       visitedPages: state.visitedPages,
       langSwitched: state.langSwitched,
+      achievementTimes: state.achievementTimes,
+      hasKnocked: state.hasKnocked,
+      hasEnteredPassword: state.hasEnteredPassword,
+      hasSatDown: state.hasSatDown,
+      hasSwitchedNeon: state.hasSwitchedNeon,
+      hasBoughtHidden: state.hasBoughtHidden,
     }));
   } catch {
     // ignore quota errors
@@ -123,6 +159,25 @@ function checkAchievements(get: () => AppState) {
 
   // polyglot
   if (s.langSwitched) unlock('polyglot');
+
+  // knocker
+  if (s.hasKnocked) unlock('knocker');
+
+  // password-cracker
+  if (s.hasEnteredPassword) unlock('password-cracker');
+
+  // seat-warmer
+  if (s.hasSatDown) unlock('seat-warmer');
+
+  // neon-artist
+  if (s.hasSwitchedNeon) unlock('neon-artist');
+
+  // hidden-taste
+  if (s.hasBoughtHidden) unlock('hidden-taste');
+
+  // master: all other achievements unlocked
+  const nonMaster = ACHIEVEMENTS.filter((a) => a.id !== 'master');
+  if (nonMaster.every((a) => s.unlockedAchievements.includes(a.id))) unlock('master');
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -158,14 +213,18 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
   totalPurchases: () => Object.values(get().purchasedDrinks).reduce((a, b) => a + b, 0),
   unlockedAchievements: saved.unlockedAchievements ?? [],
+  achievementTimes: (saved as Record<string, unknown>).achievementTimes as Record<string, number> ?? {},
   unlockAchievement: (id) => {
     if (get().unlockedAchievements.includes(id)) return;
+    const now = Date.now();
     const unlockedAchievements = [...get().unlockedAchievements, id];
-    set({ unlockedAchievements });
-    saveState({ ...get(), unlockedAchievements });
+    const achievementTimes = { ...get().achievementTimes, [id]: now };
+    set({ unlockedAchievements, achievementTimes });
+    saveState({ ...get(), unlockedAchievements, achievementTimes });
     const ach = ACHIEVEMENTS.find((a) => a.id === id);
     if (ach) {
-      get().pushNotification({ textZh: `🏆 成就解锁: ${ach.nameZh}`, textEn: `🏆 Achievement: ${ach.nameEn}`, category: 'achievement' });
+      const rarityLabel = { common: '', rare: ' ✦', epic: ' ✦✦', legendary: ' ✦✦✦' }[ach.rarity];
+      get().pushNotification({ textZh: `🏆 成就解锁: ${ach.nameZh}${rarityLabel}`, textEn: `🏆 Achievement: ${ach.nameEn}${rarityLabel}`, category: 'achievement' });
     }
   },
   visitedPages: saved.visitedPages ?? [],
@@ -190,4 +249,39 @@ export const useAppStore = create<AppState>((set, get) => ({
   progressOpen: false,
   setProgressOpen: (progressOpen) => set({ progressOpen }),
   langSwitched: (saved as Record<string, unknown>).langSwitched === true,
+  hasKnocked: (saved as Record<string, unknown>).hasKnocked === true,
+  setHasKnocked: () => {
+    if (get().hasKnocked) return;
+    set({ hasKnocked: true });
+    saveState({ ...get(), hasKnocked: true });
+    checkAchievements(get);
+  },
+  hasEnteredPassword: (saved as Record<string, unknown>).hasEnteredPassword === true,
+  setHasEnteredPassword: () => {
+    if (get().hasEnteredPassword) return;
+    set({ hasEnteredPassword: true });
+    saveState({ ...get(), hasEnteredPassword: true });
+    checkAchievements(get);
+  },
+  hasSatDown: (saved as Record<string, unknown>).hasSatDown === true,
+  setHasSatDown: () => {
+    if (get().hasSatDown) return;
+    set({ hasSatDown: true });
+    saveState({ ...get(), hasSatDown: true });
+    checkAchievements(get);
+  },
+  hasSwitchedNeon: (saved as Record<string, unknown>).hasSwitchedNeon === true,
+  setHasSwitchedNeon: () => {
+    if (get().hasSwitchedNeon) return;
+    set({ hasSwitchedNeon: true });
+    saveState({ ...get(), hasSwitchedNeon: true });
+    checkAchievements(get);
+  },
+  hasBoughtHidden: (saved as Record<string, unknown>).hasBoughtHidden === true,
+  setHasBoughtHidden: () => {
+    if (get().hasBoughtHidden) return;
+    set({ hasBoughtHidden: true });
+    saveState({ ...get(), hasBoughtHidden: true });
+    checkAchievements(get);
+  },
 }));

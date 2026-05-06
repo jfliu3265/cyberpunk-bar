@@ -15,6 +15,7 @@ export default function DrinksPage() {
   const buyDrink = useAppStore((s) => s.buyDrink);
   const totalPurchases = useAppStore((s) => s.totalPurchases);
   const pushNotification = useAppStore((s) => s.pushNotification);
+  const setHasBoughtHidden = useAppStore((s) => s.setHasBoughtHidden);
 
   const [selected, setSelected] = useState<string | null>(null);
   const [drinkingId, setDrinkingId] = useState<string | null>(null);
@@ -40,9 +41,11 @@ export default function DrinksPage() {
       category: 'purchase',
     });
 
+    if (d.hidden) setHasBoughtHidden();
+
     setTimeout(() => setDrinkingId(null), 3000);
     setTimeout(() => setToast(null), 4000);
-  }, [buyDrink, lang, pushNotification]);
+  }, [buyDrink, lang, pushNotification, setHasBoughtHidden]);
 
   return (
     <div className={styles.container}>

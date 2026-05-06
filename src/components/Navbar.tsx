@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useAppStore } from '../store/useAppStore';
+import { useAppStore, ACHIEVEMENTS } from '../store/useAppStore';
 import { t } from '../systems/i18n';
 import styles from './Navbar.module.css';
 
@@ -37,7 +37,7 @@ export default function Navbar() {
           onClick={() => setProgressOpen(true)}
           title="Progress"
         >
-          📊 {unlockedAchievements.length}/{ACHIEVEMENTS_LENGTH}
+          📊 {unlockedAchievements.length}/{ACHIEVEMENTS.length}
         </button>
         <button
           className={styles.termBtn}
@@ -56,5 +56,3 @@ export default function Navbar() {
     </nav>
   );
 }
-
-const ACHIEVEMENTS_LENGTH = 8;

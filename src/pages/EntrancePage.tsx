@@ -25,6 +25,8 @@ const FLOATING_TEXTS = [
 export default function EntrancePage() {
   const navigate = useNavigate();
   const lang = useAppStore((s) => s.lang);
+  const setHasKnocked = useAppStore((s) => s.setHasKnocked);
+  const setHasEnteredPassword = useAppStore((s) => s.setHasEnteredPassword);
 
   const [showPassword, setShowPassword] = useState(false);
   const [passwordInput, setPasswordInput] = useState('');
@@ -74,6 +76,7 @@ export default function EntrancePage() {
       const next = c + 1;
       clearTimeout(knockTimerRef.current);
       if (next >= 3) {
+        setHasKnocked();
         setTimeout(() => setShowPassword(true), 400);
       } else {
         knockTimerRef.current = setTimeout(() => setKnockCount(0), 3000);
@@ -84,6 +87,7 @@ export default function EntrancePage() {
 
   const handlePasswordSubmit = useCallback(() => {
     if (PASSWORDS.includes(passwordInput.toLowerCase().trim())) {
+      setHasEnteredPassword();
       navigate('/bar');
     } else {
       setPasswordError(true);
