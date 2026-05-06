@@ -14,6 +14,7 @@ const navItems = [
 export default function Navbar() {
   const { lang, setLang } = useAppStore();
   const setTerminalOpen = useAppStore((s) => s.setTerminalOpen);
+  const setProgressOpen = useAppStore((s) => s.setProgressOpen);
   const unlockedAchievements = useAppStore((s) => s.unlockedAchievements);
   const location = useLocation();
 
@@ -32,15 +33,19 @@ export default function Navbar() {
       </div>
       <div className={styles.actions}>
         <button
+          className={styles.progressBtn}
+          onClick={() => setProgressOpen(true)}
+          title="Progress"
+        >
+          📊 {unlockedAchievements.length}/{ACHIEVEMENTS_LENGTH}
+        </button>
+        <button
           className={styles.termBtn}
           onClick={() => setTerminalOpen(true)}
-          title="Terminal (`,)"
+          title="Terminal (`)"
         >
           &gt;_
         </button>
-        {unlockedAchievements.length > 0 && (
-          <span className={styles.achBadge}>🏆 {unlockedAchievements.length}</span>
-        )}
         <button
           className={styles.langBtn}
           onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
@@ -51,3 +56,5 @@ export default function Navbar() {
     </nav>
   );
 }
+
+const ACHIEVEMENTS_LENGTH = 8;

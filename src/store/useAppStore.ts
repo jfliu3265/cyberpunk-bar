@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import type { Lang } from '../systems/i18n';
+import { characters } from '../data/characters';
+import { drinks } from '../data/drinks';
 
 const STORAGE_KEY = 'cyberpunk-bar-state';
 
@@ -9,15 +11,23 @@ export interface Achievement {
   nameEn: string;
   descZh: string;
   descEn: string;
+  icon: string;
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'first-drink', nameZh: '初来乍到', nameEn: 'First Round', descZh: '购买第一杯饮品', descEn: 'Buy your first drink' },
-  { id: 'drunkard', nameZh: '酒鬼', nameEn: 'Drunkard', descZh: '品尝所有普通饮品', descEn: 'Taste all regular drinks' },
-  { id: 'social', nameZh: '社交达人', nameEn: 'Social Butterfly', descZh: '与所有角色对话', descEn: 'Talk to all characters' },
-  { id: 'connoisseur', nameZh: '鉴赏家', nameEn: 'Connoisseur', descZh: '解锁隐藏酒单', descEn: 'Unlock the secret menu' },
-  { id: 'explorer', nameZh: '夜之城探索者', nameEn: 'Night City Explorer', descZh: '访问所有页面', descEn: 'Visit every page' },
+  { id: 'first-drink', nameZh: '初来乍到', nameEn: 'First Round', descZh: '购买第一杯饮品', descEn: 'Buy your first drink', icon: '🍺' },
+  { id: 'drunkard', nameZh: '酒鬼', nameEn: 'Drunkard', descZh: '品尝所有普通饮品', descEn: 'Taste all regular drinks', icon: '🥴' },
+  { id: 'social', nameZh: '社交达人', nameEn: 'Social Butterfly', descZh: '与所有角色对话', descEn: 'Talk to all characters', icon: '🗣️' },
+  { id: 'connoisseur', nameZh: '鉴赏家', nameEn: 'Connoisseur', descZh: '解锁隐藏酒单', descEn: 'Unlock the secret menu', icon: '✨' },
+  { id: 'explorer', nameZh: '夜之城探索者', nameEn: 'Night City Explorer', descZh: '访问所有页面', descEn: 'Visit every page', icon: '🗺️' },
+  { id: 'high-roller', nameZh: '豪客', nameEn: 'High Roller', descZh: '单次消费超过 ₿80', descEn: 'Spend ₿80+ in one purchase', icon: '💰' },
+  { id: 'regular', nameZh: '常客', nameEn: 'Regular', descZh: '累计购买10杯饮品', descEn: 'Buy 10 drinks total', icon: '🏆' },
+  { id: 'polyglot', nameZh: '双语者', nameEn: 'Polyglot', descZh: '切换一次语言', descEn: 'Switch language once', icon: '🌐' },
 ];
+
+export const ALL_PAGES = ['/', '/bar', '/drinks', '/characters', '/world'];
+const NORMAL_DRINK_IDS = drinks.filter((d) => !d.hidden).map((d) => d.id);
+const ALL_CHAR_IDS = characters.map((c) => c.id);
 
 export interface Notification {
   id: string;
@@ -48,6 +58,9 @@ interface AppState {
   dismissNotification: (id: string) => void;
   terminalOpen: boolean;
   setTerminalOpen: (v: boolean) => void;
+  progressOpen: boolean;
+  setProgressOpen: (v: boolean) => void;
+  langSwitched: boolean;
 }
 
 function loadState(): Partial<AppState> {
@@ -69,6 +82,7 @@ function saveState(state: Partial<AppState>) {
       purchasedDrinks: state.purchasedDrinks,
       unlockedAchievements: state.unlockedAchievements,
       visitedPages: state.visitedPages,
+      langSwitched: state.langSwitched,
     }));
   } catch {
     // ignore quota errors
@@ -77,11 +91,43 @@ function saveState(state: Partial<AppState>) {
 
 const saved = loadState();
 
+function checkAchievements(get: () => AppState) {
+  const s = get();
+  const unlock = s.unlockAchievement;
+
+  // first-drink
+  if (Object.keys(s.purchasedDrinks).length >= 1) unlock('first-drink');
+
+  // drunkard: tasted all normal drinks
+  const tastedNormal = NORMAL_DRINK_IDS.every((id) => (s.purchasedDrinks[id] ?? 0) > 0);
+  if (tastedNormal) unlock('drunkard');
+
+  // social: talked to all characters
+  const talkedAll = ALL_CHAR_IDS.every((id) => (s.charVisits[id] ?? 0) > 0);
+  if (talkedAll) unlock('social');
+
+  // connoisseur: unlocked hidden menu (5+ total purchases)
+  const total = Object.values(s.purchasedDrinks).reduce((a, b) => a + b, 0);
+  if (total >= 5) unlock('connoisseur');
+
+  // explorer: visited all pages
+  if (ALL_PAGES.every((p) => s.visitedPages.includes(p))) unlock('explorer');
+
+  // high-roller: already checked in buyDrink
+
+  // regular: 10+ total purchases
+  if (total >= 10) unlock('regular');
+
+  // polyglot
+  if (s.langSwitched) unlock('polyglot');
+}
+
 export const useAppStore = create<AppState>((set, get) => ({
   lang: saved.lang ?? 'zh',
   setLang: (lang) => {
-    set({ lang });
-    saveState({ ...get(), lang });
+    set({ lang, langSwitched: true });
+    saveState({ ...get(), lang, langSwitched: true });
+    checkAchievements(get);
   },
   bgmPlaying: false,
   setBgmPlaying: (bgmPlaying) => set({ bgmPlaying }),
@@ -92,6 +138,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const visits = { ...get().charVisits, [id]: (get().charVisits[id] ?? 0) + 1 };
     set({ charVisits: visits });
     saveState({ ...get(), charVisits: visits });
+    checkAchievements(get);
   },
   credits: saved.credits ?? 200,
   purchasedDrinks: saved.purchasedDrinks ?? {},
@@ -101,6 +148,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     const purchasedDrinks = { ...get().purchasedDrinks, [id]: (get().purchasedDrinks[id] ?? 0) + 1 };
     set({ credits, purchasedDrinks });
     saveState({ ...get(), credits, purchasedDrinks });
+    // high-roller check
+    if (price >= 80) get().unlockAchievement('high-roller');
+    checkAchievements(get);
     return true;
   },
   totalPurchases: () => Object.values(get().purchasedDrinks).reduce((a, b) => a + b, 0),
@@ -121,6 +171,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const visitedPages = [...get().visitedPages, path];
     set({ visitedPages });
     saveState({ ...get(), visitedPages });
+    checkAchievements(get);
   },
   notifications: [],
   pushNotification: (n) => {
@@ -133,4 +184,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
   terminalOpen: false,
   setTerminalOpen: (terminalOpen) => set({ terminalOpen }),
+  progressOpen: false,
+  setProgressOpen: (progressOpen) => set({ progressOpen }),
+  langSwitched: (saved as Record<string, unknown>).langSwitched === true,
 }));

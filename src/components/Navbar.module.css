@@ -83,3 +83,19 @@
   color: #ccff00;
   text-shadow: 0 0 5px #ccff0066;
 }
+
+.progressBtn {
+  font-family: monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid #ccff0044;
+  color: #ccff00;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.progressBtn:hover {
+  background: #ccff00;
+  color: #000;
+}

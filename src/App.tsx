@@ -4,6 +4,7 @@ import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Navbar from './components/Navbar';
 import NotificationCenter from './components/NotificationCenter';
 import TerminalConsole from './components/TerminalConsole';
+import ProgressPanel from './components/ProgressPanel';
 import Atmosphere from './components/Atmosphere';
 import EntrancePage from './pages/EntrancePage';
 import { useAppStore } from './store/useAppStore';
@@ -76,6 +77,7 @@ function AppLayout() {
       {!hideNavbar && <Navbar />}
       <NotificationCenter />
       <TerminalConsole />
+      <ProgressPanel />
       <AnimatePresence mode="wait">
         <Suspense fallback={<div style={{ flex: 1 }} />}>
           <Routes location={location} key={location.pathname}>
