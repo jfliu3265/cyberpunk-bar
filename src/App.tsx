@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -15,37 +15,69 @@ const DrinksPage = lazy(() => import('./pages/DrinksPage'));
 const CharactersPage = lazy(() => import('./pages/CharactersPage'));
 const WorldPage = lazy(() => import('./pages/WorldPage'));
 
+// Glitch transition with 3 phases: tear-out → static flash → tear-in
 const pageVariants: Variants = {
   initial: {
     opacity: 0,
-    filter: 'hue-rotate(90deg) brightness(3)',
     clipPath: 'inset(0 0 100% 0)',
   },
   animate: {
     opacity: 1,
-    filter: 'hue-rotate(0deg) brightness(1)',
-    clipPath: 'inset(0 0 0% 0)',
-    transition: { duration: 0.4, ease: 'easeOut' },
+    clipPath: [
+      'inset(0 0 100% 0)',
+      'inset(42% 0 42% 0)',
+      'inset(15% 0 65% 0)',
+      'inset(60% 0 10% 0)',
+      'inset(0 0 0% 0)',
+    ],
+    transition: { duration: 0.2, ease: 'linear' },
   },
   exit: {
     opacity: 0,
-    filter: 'hue-rotate(-90deg) brightness(3)',
-    clipPath: 'inset(100% 0 0 0)',
-    transition: { duration: 0.3, ease: 'easeIn' },
+    clipPath: [
+      'inset(0 0 0% 0)',
+      'inset(60% 0 10% 0)',
+      'inset(15% 0 65% 0)',
+      'inset(42% 0 42% 0)',
+      'inset(0 0 100% 0)',
+    ],
+    transition: { duration: 0.15, ease: 'linear' },
   },
 };
 
-function PageWrapper({ children }: { children: React.ReactNode }) {
+function GlitchOverlay({ active }: { active: boolean }) {
+  if (!active) return null;
   return (
-    <motion.div
-      className={styles.pageWrapper}
-      variants={pageVariants}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-    >
-      {children}
-    </motion.div>
+    <div className={styles.glitchOverlay}>
+      <div className={styles.scanBar} />
+      <div className={styles.noiseLayer} />
+      <div className={styles.rgbSplit} />
+    </div>
+  );
+}
+
+function PageWrapper({ children, onDone }: { children: React.ReactNode; onDone: () => void }) {
+  const [phase, setPhase] = useState<'entering' | 'done'>('entering');
+
+  return (
+    <>
+      <GlitchOverlay active={phase === 'entering'} />
+      <motion.div
+        className={styles.pageWrapper}
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        onAnimationComplete={() => {
+          if (phase === 'entering') {
+            setPhase('done');
+            onDone();
+          }
+        }}
+        style={{ position: 'relative' }}
+      >
+        {children}
+      </motion.div>
+    </>
   );
 }
 
@@ -81,11 +113,11 @@ function AppLayout() {
       <AnimatePresence mode="wait">
         <Suspense fallback={<div style={{ flex: 1 }} />}>
           <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<PageWrapper><EntrancePage /></PageWrapper>} />
-            <Route path="/bar" element={<PageWrapper><BarScenePage /></PageWrapper>} />
-            <Route path="/drinks" element={<PageWrapper><DrinksPage /></PageWrapper>} />
-            <Route path="/characters" element={<PageWrapper><CharactersPage /></PageWrapper>} />
-            <Route path="/world" element={<PageWrapper><WorldPage /></PageWrapper>} />
+            <Route path="/" element={<PageWrapper onDone={() => {}}><EntrancePage /></PageWrapper>} />
+            <Route path="/bar" element={<PageWrapper onDone={() => {}}><BarScenePage /></PageWrapper>} />
+            <Route path="/drinks" element={<PageWrapper onDone={() => {}}><DrinksPage /></PageWrapper>} />
+            <Route path="/characters" element={<PageWrapper onDone={() => {}}><CharactersPage /></PageWrapper>} />
+            <Route path="/world" element={<PageWrapper onDone={() => {}}><WorldPage /></PageWrapper>} />
           </Routes>
         </Suspense>
       </AnimatePresence>
