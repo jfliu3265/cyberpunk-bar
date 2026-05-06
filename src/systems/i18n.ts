@@ -15,6 +15,12 @@ const translations: Record<string, Record<Lang, string>> = {
 
   // Drinks
   'drinks.title': { zh: '数字酒单', en: 'DIGITAL DRINK MENU' },
+  'drinks.balance': { zh: '余额', en: 'BALANCE' },
+  'drinks.buy': { zh: '购买', en: 'BUY' },
+  'drinks.noCredits': { zh: '余额不足', en: 'INSUFFICIENT' },
+  'drinks.cheers': { zh: '干杯！', en: 'Cheers!' },
+  'drinks.hiddenTitle': { zh: '特调酒单', en: 'SPECIAL MENU' },
+  'drinks.locked': { zh: '??? 未解锁', en: '??? LOCKED' },
 
   // Characters
   'characters.title': { zh: '酒吧常客', en: 'BAR REGULARS' },
