@@ -27,6 +27,10 @@ const translations: Record<string, Record<Lang, string>> = {
 
   // World
   'world.title': { zh: '世界设定', en: 'WORLD LORE' },
+
+  // Notifications
+  'notify.title': { zh: '通知中心', en: 'NOTIFICATIONS' },
+  'notify.empty': { zh: '暂无通知', en: 'No notifications' },
 };
 
 export function t(key: string, lang: Lang): string {

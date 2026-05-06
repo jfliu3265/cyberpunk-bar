@@ -4,24 +4,104 @@
   right: 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   z-index: 50;
   pointer-events: none;
 }
 
-.toast {
+.expandBtn, .collapseBtn {
   font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
-  color: #00f0ff;
-  background: rgba(0, 0, 0, 0.95);
-  border: 1px solid #00f0ff44;
-  padding: 12px 18px;
-  text-shadow: 0 0 5px #00f0ff66;
-  box-shadow: 0 0 20px #00f0ff22;
+  font-size: 9px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid #00f0ff33;
+  color: #00f0ff88;
   cursor: pointer;
   pointer-events: auto;
-  max-width: 300px;
-  line-height: 1.5;
+  align-self: flex-end;
+  transition: all 0.2s;
+}
+
+.expandBtn:hover, .collapseBtn:hover {
+  color: #00f0ff;
+  border-color: #00f0ff;
+}
+
+.toast {
+  font-family: 'Press Start 2P', monospace;
+  background: rgba(0, 0, 0, 0.95);
+  border-width: 1px;
+  border-style: solid;
+  padding: 0;
+  min-width: 260px;
+  max-width: 340px;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(8px);
+}
+
+.toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--cat-color, #bf00ff);
+  opacity: 0.6;
+}
+
+.toastHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 4px 10px;
+}
+
+.toastIcon {
+  font-size: 12px;
+}
+
+.toastCategory {
+  font-size: 8px;
+  letter-spacing: 2px;
+  flex: 1;
+  opacity: 0.7;
+}
+
+.closeBtn {
+  font-size: 10px;
+  background: none;
+  border: none;
+  color: #ffffff44;
+  cursor: pointer;
+  padding: 2px;
+  transition: color 0.15s;
+}
+
+.closeBtn:hover {
+  color: #ff0040;
+}
+
+.toastBody {
+  padding: 6px 10px 8px 10px;
+  font-size: 10px;
+  color: #ccc;
+  line-height: 1.6;
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
+}
+
+.progressBar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.progressFill {
+  height: 100%;
+  transition: width 0.1s linear;
+  opacity: 0.6;
 }
 
 @media (max-width: 600px) {
@@ -30,7 +110,8 @@
     left: 10px;
   }
   .toast {
-    font-size: 10px;
+    font-size: 9px;
+    min-width: unset;
     max-width: 100%;
   }
 }

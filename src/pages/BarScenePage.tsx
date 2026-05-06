@@ -129,6 +129,7 @@ export default function BarScenePage() {
   const navigate = useNavigate();
   const lang = useAppStore((s) => s.lang);
   const setBgmPlaying = useAppStore((s) => s.setBgmPlaying);
+  const pushNotification = useAppStore((s) => s.pushNotification);
 
   const [interactHint, setInteractHint] = useState('');
   const [neonColors, setNeonColors] = useState(['#ff0080', '#00f0ff']);
@@ -418,7 +419,16 @@ export default function BarScenePage() {
       case 'bar': navigate('/drinks'); break;
       case 'door': navigate('/'); break;
       case 'stage':
-        setStageActive((v) => { const n = !v; setBgmPlaying(n); return n; });
+        setStageActive((v) => {
+          const n = !v;
+          setBgmPlaying(n);
+          pushNotification({
+            textZh: n ? '🎵 音乐响起...' : '🔇 音乐停止',
+            textEn: n ? '🎵 Music starts playing...' : '🔇 Music stopped',
+            category: 'system',
+          });
+          return n;
+        });
         break;
       case 'table':
         if (obj.charId) navigate(`/characters?char=${obj.charId}`);
@@ -431,12 +441,18 @@ export default function BarScenePage() {
           const next = [...prev];
           const i = obj.label === 'NEON-1' ? 0 : 1;
           const ci = NEON_PALETTE.indexOf(next[i]);
-          next[i] = NEON_PALETTE[(ci + 1) % NEON_PALETTE.length];
+          const newColor = NEON_PALETTE[(ci + 1) % NEON_PALETTE.length];
+          next[i] = newColor;
+          pushNotification({
+            textZh: `💡 霓虹灯已切换`,
+            textEn: `💡 Neon light switched`,
+            category: 'system',
+          });
           return next;
         });
         break;
     }
-  }, [navigate, setBgmPlaying]);
+  }, [navigate, setBgmPlaying, pushNotification]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

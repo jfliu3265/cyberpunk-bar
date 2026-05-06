@@ -29,10 +29,13 @@ export const ALL_PAGES = ['/', '/bar', '/drinks', '/characters', '/world'];
 const NORMAL_DRINK_IDS = drinks.filter((d) => !d.hidden).map((d) => d.id);
 const ALL_CHAR_IDS = characters.map((c) => c.id);
 
+export type NotificationCategory = 'achievement' | 'atmosphere' | 'purchase' | 'system';
+
 export interface Notification {
   id: string;
   textZh: string;
   textEn: string;
+  category: NotificationCategory;
   time: number;
 }
 
@@ -54,7 +57,7 @@ interface AppState {
   visitedPages: string[];
   addVisitedPage: (path: string) => void;
   notifications: Notification[];
-  pushNotification: (n: Omit<Notification, 'id' | 'time'>) => void;
+  pushNotification: (n: Omit<Notification, 'id' | 'time'> & { category?: NotificationCategory }) => void;
   dismissNotification: (id: string) => void;
   terminalOpen: boolean;
   setTerminalOpen: (v: boolean) => void;
@@ -162,7 +165,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     saveState({ ...get(), unlockedAchievements });
     const ach = ACHIEVEMENTS.find((a) => a.id === id);
     if (ach) {
-      get().pushNotification({ textZh: `🏆 成就解锁: ${ach.nameZh}`, textEn: `🏆 Achievement: ${ach.nameEn}` });
+      get().pushNotification({ textZh: `🏆 成就解锁: ${ach.nameZh}`, textEn: `🏆 Achievement: ${ach.nameEn}`, category: 'achievement' });
     }
   },
   visitedPages: saved.visitedPages ?? [],
@@ -175,7 +178,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
   notifications: [],
   pushNotification: (n) => {
-    const notification: Notification = { ...n, id: `${Date.now()}-${Math.random()}`, time: Date.now() };
+    const notification: Notification = { ...n, category: n.category ?? 'system', id: `${Date.now()}-${Math.random()}`, time: Date.now() };
     set({ notifications: [...get().notifications, notification] });
     setTimeout(() => get().dismissNotification(notification.id), 5000);
   },

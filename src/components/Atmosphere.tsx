@@ -37,6 +37,7 @@ export default function Atmosphere() {
     pushNotification({
       textZh: RANDOM_EVENTS.zh[idx],
       textEn: RANDOM_EVENTS.en[idx],
+      category: 'atmosphere',
     });
     setTimeout(() => setEvent(null), 3000);
   }, [lang, pushNotification]);
