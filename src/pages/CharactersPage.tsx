@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PixelCard from '../components/PixelCard';
 import NeonText from '../components/NeonText';
@@ -26,8 +26,8 @@ export default function CharactersPage() {
   const [aiText, setAiText] = useState('');
   const [loading, setLoading] = useState(false);
   const [typingDone, setTypingDone] = useState(false);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
   const chatHistory = useRef<{ role: 'system' | 'user' | 'assistant'; content: string }[]>([]);
 
   const char = characters.find((c) => c.id === activeId);
@@ -37,16 +37,21 @@ export default function CharactersPage() {
     : null;
   const [crossIdx, setCrossIdx] = useState(0);
 
+  useEffect(() => () => {
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    if (audioUrlRef.current) { URL.revokeObjectURL(audioUrlRef.current); audioUrlRef.current = null; }
+  }, []);
+
   const stopAudio = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current = null;
     }
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      setAudioUrl(null);
+    if (audioUrlRef.current) {
+      URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = null;
     }
-  }, [audioUrl]);
+  }, []);
 
   const fetchAiReply = useCallback(async (userMsg: string) => {
     if (!char) return;
@@ -71,7 +76,8 @@ export default function CharactersPage() {
       // Fetch TTS in background
       generateSpeech(reply, char.voice)
         .then((url) => {
-          setAudioUrl(url);
+          if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+          audioUrlRef.current = url;
           const audio = new Audio(url);
           audioRef.current = audio;
           audio.play().catch(() => {});

@@ -6,6 +6,7 @@ import NotificationCenter from './components/NotificationCenter';
 import TerminalConsole from './components/TerminalConsole';
 import ProgressPanel from './components/ProgressPanel';
 import Atmosphere from './components/Atmosphere';
+import ErrorBoundary from './components/ErrorBoundary';
 import EntrancePage from './pages/EntrancePage';
 import { useAppStore } from './store/useAppStore';
 import styles from './App.module.css';
@@ -87,6 +88,7 @@ function AppLayout() {
   const addVisitedPage = useAppStore((s) => s.addVisitedPage);
   const setTerminalOpen = useAppStore((s) => s.setTerminalOpen);
   const terminalOpen = useAppStore((s) => s.terminalOpen);
+  const progressOpen = useAppStore((s) => s.progressOpen);
 
   useEffect(() => {
     addVisitedPage(location.pathname);
@@ -109,7 +111,7 @@ function AppLayout() {
       {!hideNavbar && <Navbar />}
       <NotificationCenter />
       <TerminalConsole />
-      <ProgressPanel />
+      <AnimatePresence>{progressOpen && <ProgressPanel />}</AnimatePresence>
       <AnimatePresence mode="wait">
         <Suspense fallback={<div style={{ flex: 1 }} />}>
           <Routes location={location} key={location.pathname}>
@@ -127,8 +129,10 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter basename="/cyberpunk-bar">
+        <AppLayout />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
