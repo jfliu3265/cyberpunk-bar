@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Scanlines from '../components/Scanlines';
 import { useAppStore } from '../store/useAppStore';
+import { t, type Lang } from '../systems/i18n';
 import styles from './BarScenePage.module.css';
 
 interface Position { x: number; y: number }
@@ -107,19 +108,19 @@ function checkProximity(p: Position) {
   return null;
 }
 
-function getHint(obj: SceneObject | null, lang: string): string {
+function getHint(obj: SceneObject | null, lang: Lang): string {
   if (!obj) return '';
   switch (obj.type) {
-    case 'door': return lang === 'zh' ? '[E] 离开酒吧' : '[E] EXIT';
-    case 'bar': return lang === 'zh' ? '[E] 吧台 · 查看酒单' : '[E] BAR · DRINKS';
-    case 'stage': return lang === 'zh' ? '[E] ♪ 音乐舞台' : '[E] ♪ MUSIC STAGE';
+    case 'door': return t('bar.hintDoor', lang);
+    case 'bar': return t('bar.hintBar', lang);
+    case 'stage': return t('bar.hintStage', lang);
     case 'table': {
       const tc = TABLE_CHARS[obj.charId ?? ''];
-      if (tc) return lang === 'zh' ? `[E] 与${tc.nameZh}对话` : `[E] Talk to ${tc.nameEn}`;
-      return lang === 'zh' ? '已占用' : 'OCCUPIED';
+      if (tc) return t('bar.hintTalk', lang, { name: tc[lang === 'zh' ? 'nameZh' : 'nameEn'] });
+      return t('bar.hintOccupied', lang);
     }
-    case 'neon': return lang === 'zh' ? '[E] 切换霓虹灯' : '[E] SWITCH NEON';
-    case 'stool': return lang === 'zh' ? '[E] 坐下' : '[E] SIT DOWN';
+    case 'neon': return t('bar.hintNeon', lang);
+    case 'stool': return t('bar.hintStool', lang);
     default: return '';
   }
 }
@@ -156,6 +157,7 @@ export default function BarScenePage() {
     canvas.width = 800;
     canvas.height = 500;
     let running = true;
+    let rafId = 0;
     let lastTime = performance.now();
 
     const draw = (now: number) => {
@@ -348,7 +350,7 @@ export default function BarScenePage() {
       ctx.fillText('🧑‍🍳', bk.x, bk.y + Math.sin(Date.now() / 1000) * 2);
       ctx.fillStyle = '#bf00ff44';
       ctx.font = '8px monospace';
-      ctx.fillText(lang === 'zh' ? '老K' : 'Old K', bk.x, bk.y + 18);
+      ctx.fillText(t('bar.bartender', lang), bk.x, bk.y + 18);
 
       // Smoke particles
       for (const pt of particles) {
@@ -408,10 +410,28 @@ export default function BarScenePage() {
         ctx.fillRect(ox - 1, oy - 1, 2, 2);
       }
 
-      requestAnimationFrame(draw);
+      rafId = requestAnimationFrame(draw);
     };
-    requestAnimationFrame(draw);
-    return () => { running = false; };
+    rafId = requestAnimationFrame(draw);
+
+    // Pause rendering when tab is not visible
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        running = false;
+        cancelAnimationFrame(rafId);
+      } else {
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [stageActive, seatMode, lang]);
 
   const interact = useCallback(() => {
@@ -487,7 +507,7 @@ export default function BarScenePage() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
           >
-            ♪ {lang === 'zh' ? '正在播放...' : 'Now Playing...'}
+            ♪ {t('bar.nowPlaying', lang)}
           </motion.div>
         )}
       </AnimatePresence>
@@ -502,17 +522,17 @@ export default function BarScenePage() {
             exit={{ opacity: 0 }}
           >
             <div className={styles.seatText}>
-              {lang === 'zh' ? '你坐在了吧台前，老K看着你...' : 'You sit at the bar. Old K looks at you...'}
+              {t('bar.seatText', lang)}
             </div>
             <div className={styles.seatActions}>
               <button className={styles.seatBtn} onClick={() => navigate('/drinks')}>
-                {lang === 'zh' ? '查看酒单' : 'DRINKS'}
+                {t('bar.seatDrinks', lang)}
               </button>
               <button className={styles.seatBtn} onClick={() => navigate('/characters?char=bartender')}>
-                {lang === 'zh' ? '和老K聊天' : 'TALK'}
+                {t('bar.seatTalk', lang)}
               </button>
               <button className={styles.seatBtn} onClick={() => setSeatMode(false)}>
-                {lang === 'zh' ? '站起来' : 'STAND'}
+                {t('bar.seatStand', lang)}
               </button>
             </div>
           </motion.div>
@@ -522,20 +542,20 @@ export default function BarScenePage() {
       <div className={styles.hud}>
         <div className={styles.hint}>{interactHint}</div>
         <div className={styles.controls}>
-          {lang === 'zh' ? 'WASD/方向键 移动 · E 互动' : 'WASD/Arrows to move · E to interact'}
+          {t('bar.controls', lang)}
         </div>
       </div>
 
-      <div className={styles.touchControls}>
+      <div className={styles.touchControls} aria-label="Touch controls">
         <div className={styles.dpad}>
-          <button className={styles.dpadBtn} onTouchStart={() => keysRef.current.add('ArrowUp')} onTouchEnd={() => keysRef.current.delete('ArrowUp')}>▲</button>
+          <button className={styles.dpadBtn} aria-label="Move up" onTouchStart={() => keysRef.current.add('ArrowUp')} onTouchEnd={() => keysRef.current.delete('ArrowUp')}>▲</button>
           <div className={styles.dpadRow}>
-            <button className={styles.dpadBtn} onTouchStart={() => keysRef.current.add('ArrowLeft')} onTouchEnd={() => keysRef.current.delete('ArrowLeft')}>◀</button>
-            <button className={styles.dpadBtn} onTouchStart={() => keysRef.current.add('ArrowRight')} onTouchEnd={() => keysRef.current.delete('ArrowRight')}>▶</button>
+            <button className={styles.dpadBtn} aria-label="Move left" onTouchStart={() => keysRef.current.add('ArrowLeft')} onTouchEnd={() => keysRef.current.delete('ArrowLeft')}>◀</button>
+            <button className={styles.dpadBtn} aria-label="Move right" onTouchStart={() => keysRef.current.add('ArrowRight')} onTouchEnd={() => keysRef.current.delete('ArrowRight')}>▶</button>
           </div>
-          <button className={styles.dpadBtn} onTouchStart={() => keysRef.current.add('ArrowDown')} onTouchEnd={() => keysRef.current.delete('ArrowDown')}>▼</button>
+          <button className={styles.dpadBtn} aria-label="Move down" onTouchStart={() => keysRef.current.add('ArrowDown')} onTouchEnd={() => keysRef.current.delete('ArrowDown')}>▼</button>
         </div>
-        <button className={styles.actionBtn} onTouchStart={interact} onClick={interact}>E</button>
+        <button className={styles.actionBtn} aria-label="Interact" onTouchStart={interact} onClick={interact}>E</button>
       </div>
 
       <Scanlines />

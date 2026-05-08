@@ -8,9 +8,28 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.9);
   border-bottom: 2px solid #00f0ff33;
   backdrop-filter: blur(10px);
+  /* Bottom scanline sweep */
+  overflow: hidden;
+}
+
+/* Animated scan line at bottom of navbar */
+.nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff88, transparent);
+  animation: navScan 4s ease-in-out infinite;
+}
+
+@keyframes navScan {
+  0% { left: -40%; }
+  100% { left: 100%; }
 }
 
 .links {
@@ -31,12 +50,12 @@
 
 .link:hover {
   color: #00f0ff;
-  text-shadow: 0 0 10px #00f0ff;
+  text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff44;
 }
 
 .active {
   color: #ff0080;
-  text-shadow: 0 0 10px #ff0080;
+  text-shadow: 0 0 10px #ff0080, 0 0 20px #ff008044;
   border-bottom: 2px solid #ff0080;
 }
 
@@ -48,12 +67,17 @@
   border: 1px solid #bf00ff;
   color: #bf00ff;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px
+  );
 }
 
 .langBtn:hover {
   background: #bf00ff;
   color: #000;
+  box-shadow: 0 0 15px #bf00ff44;
 }
 
 .actions {
@@ -70,12 +94,17 @@
   border: 1px solid #39ff1444;
   color: #39ff14;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px
+  );
 }
 
 .termBtn:hover {
   background: #39ff14;
   color: #000;
+  box-shadow: 0 0 10px #39ff1444;
 }
 
 .achBadge {
@@ -92,10 +121,15 @@
   border: 1px solid #ccff0044;
   color: #ccff00;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px
+  );
 }
 
 .progressBtn:hover {
   background: #ccff00;
   color: #000;
+  box-shadow: 0 0 10px #ccff0044;
 }

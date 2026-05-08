@@ -5,16 +5,66 @@
   border: 2px solid;
   cursor: pointer;
   letter-spacing: 2px;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   image-rendering: pixelated;
   text-transform: uppercase;
   position: relative;
+  /* 8-bit stepped border via box-shadow */
+  box-shadow:
+    2px 2px 0 0 rgba(0, 0, 0, 0.6),
+    4px 4px 0 0 rgba(0, 0, 0, 0.3),
+    /* outer corner accents */
+    -2px -2px 0 -1px currentColor,
+    2px -2px 0 -1px currentColor,
+    -2px 2px 0 -1px currentColor;
+  /* clip for pixel corners */
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px
+  );
+}
+
+/* CRT highlight strip */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Scanline sweep on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  transition: none;
 }
 
 .btn:hover {
   transform: scale(1.05);
 }
 
+.btn:hover::after {
+  animation: btnScan 0.4s ease-out;
+}
+
 .btn:active {
   transform: scale(0.95);
+  box-shadow:
+    1px 1px 0 0 rgba(0, 0, 0, 0.6),
+    2px 2px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+@keyframes btnScan {
+  0% { top: -4px; }
+  100% { top: 110%; }
 }

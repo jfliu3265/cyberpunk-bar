@@ -6,6 +6,11 @@
   flex-direction: column;
   align-items: center;
   gap: 40px;
+  /* Cyberpunk grid */
+  background-image:
+    linear-gradient(rgba(191, 0, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 0, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 .grid {
@@ -20,6 +25,13 @@
   font-size: 48px;
   text-align: center;
   margin-bottom: 10px;
+  /* Breathing glow */
+  animation: avatarGlow 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(191, 0, 255, 0.3)); }
+  50% { filter: drop-shadow(0 0 12px rgba(191, 0, 255, 0.6)); }
 }
 
 .charName {
@@ -27,7 +39,7 @@
   font-size: 16px;
   color: #bf00ff;
   text-align: center;
-  text-shadow: 0 0 8px #bf00ff88;
+  text-shadow: 0 0 8px #bf00ff88, 0 0 16px #bf00ff33;
   margin-bottom: 6px;
 }
 
@@ -53,6 +65,7 @@
   color: #39ff1488;
   text-align: center;
   animation: pulse 2s ease-in-out infinite;
+  text-shadow: 0 0 8px #39ff1444;
 }
 
 @keyframes pulse {
@@ -68,7 +81,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(0, 0, 0, 0.97);
   border: 2px solid #bf00ff;
   padding: 20px 30px;
   max-width: 550px;
@@ -77,12 +90,27 @@
   overflow-y: auto;
   cursor: pointer;
   z-index: 20;
-  box-shadow: 0 0 30px #bf00ff33;
+  box-shadow: 0 0 30px #bf00ff33, 0 0 60px #bf00ff11;
+  /* Pixel corners + scanline overlay */
+  clip-path: polygon(
+    6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px),
+    calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px
+  );
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.08) 3px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+  background-color: rgba(0, 0, 0, 0.97);
 }
 
 .dialogueAvatar {
   font-size: 36px;
   flex-shrink: 0;
+  filter: drop-shadow(0 0 8px #bf00ff44);
 }
 
 .dialogueContent {
@@ -103,6 +131,7 @@
   line-height: 1.6;
   min-height: 40px;
   word-break: break-word;
+  text-shadow: 0 0 1px rgba(204, 204, 204, 0.3);
 }
 
 .dialogueHint {
@@ -123,11 +152,12 @@
   cursor: pointer;
   padding: 4px;
   line-height: 1;
-  transition: color 0.2s;
+  transition: color 0.2s, text-shadow 0.2s;
 }
 
 .closeBtn:hover {
   color: #ff0080;
+  text-shadow: 0 0 8px #ff008066;
 }
 
 /* Loading animation */
@@ -135,6 +165,7 @@
   margin-left: 8px;
   color: #ff0080;
   animation: blink 0.8s ease-in-out infinite;
+  text-shadow: 0 0 6px #ff008066;
 }
 
 @keyframes blink {
@@ -162,19 +193,24 @@
 
 .input {
   flex: 1;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.95);
   border: 2px solid #bf00ff44;
   color: #ccc;
   font-family: monospace;
   font-size: 15px;
   padding: 10px 14px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  /* Pixel corners */
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px
+  );
 }
 
 .input:focus {
   border-color: #bf00ff;
-  box-shadow: 0 0 10px #bf00ff33;
+  box-shadow: 0 0 10px #bf00ff33, inset 0 0 8px rgba(191, 0, 255, 0.03);
 }
 
 .input::placeholder {
@@ -189,13 +225,20 @@
   border: 2px solid #bf00ff;
   color: #bf00ff;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
   white-space: nowrap;
+  /* Pixel corners */
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px
+  );
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.4);
 }
 
 .sendBtn:hover:not(:disabled) {
   background: #bf00ff;
   color: #000;
+  box-shadow: 0 0 15px #bf00ff44;
 }
 
 .sendBtn:disabled {

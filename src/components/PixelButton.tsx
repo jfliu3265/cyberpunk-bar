@@ -6,15 +6,19 @@ interface Props {
   onClick?: () => void;
   color?: string;
   to?: string;
+  disabled?: boolean;
+  ariaLabel?: string;
 }
 
-export default function PixelButton({ children, onClick, color = '#00f0ff' }: Props) {
+export default function PixelButton({ children, onClick, color = '#00f0ff', disabled, ariaLabel }: Props) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <button
       className={styles.btn}
       onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{

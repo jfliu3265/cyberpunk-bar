@@ -238,7 +238,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   notifications: [],
   pushNotification: (n) => {
     const notification: Notification = { ...n, category: n.category ?? 'system', id: `${Date.now()}-${Math.random()}`, time: Date.now() };
-    set({ notifications: [...get().notifications, notification] });
+    const notifications = [...get().notifications, notification].slice(-20);
+    set({ notifications });
     setTimeout(() => get().dismissNotification(notification.id), 5000);
   },
   dismissNotification: (id) => {

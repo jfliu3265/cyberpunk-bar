@@ -25,6 +25,7 @@ app.get('/api/health', (_req, res) => {
 app.post('/api/chat', async (req, res) => {
   try {
     const { messages, temperature, maxTokens } = req.body;
+    console.log('[CHAT] request received, forwarding to Pollinations...');
     const response = await fetch(`${POLLINATIONS_BASE}/v1/chat/completions`, {
       method: 'POST',
       headers: {
@@ -41,13 +42,16 @@ app.post('/api/chat', async (req, res) => {
 
     if (!response.ok) {
       const err = await response.json().catch(() => null);
+      console.error('[CHAT] Pollinations error:', response.status, err);
       return res.status(response.status).json({ error: err?.error?.message ?? `API error ${response.status}` });
     }
 
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content?.trim() ?? '';
+    console.log('[CHAT] response OK, length:', content.length);
     res.json({ content });
   } catch (e) {
+    console.error('[CHAT] exception:', e.message);
     res.status(500).json({ error: e.message ?? 'Internal server error' });
   }
 });
@@ -101,6 +105,11 @@ app.get('/cyberpunk-bar/{*splat}', (_req, res) => {
 
 // Redirect /cyberpunk-bar (no trailing slash) to /cyberpunk-bar/
 app.get('/cyberpunk-bar', (_req, res) => {
+  res.redirect('/cyberpunk-bar/');
+});
+
+// Redirect root to /cyberpunk-bar/
+app.get('/', (_req, res) => {
   res.redirect('/cyberpunk-bar/');
 });
 

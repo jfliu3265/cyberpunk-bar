@@ -139,7 +139,7 @@ export default function EntrancePage() {
 
       {/* Neon sign on building */}
       <div className={styles.neonSign}>
-        <span className={styles.neonText}>{lang === 'zh' ? '🍺 酒吧' : '🍺 BAR'}</span>
+        <span className={styles.neonText}>{t('entrance.neonBar', lang)}</span>
       </div>
 
       {/* Floating ambient text */}
@@ -219,7 +219,7 @@ export default function EntrancePage() {
               <div className={styles.passwordHeader}>
                 <span className={styles.passwordIcon}>🔒</span>
                 <span className={styles.passwordLabel}>
-                  {lang === 'zh' ? '门禁系统' : 'ACCESS TERMINAL'}
+                  {t('entrance.accessTerminal', lang)}
                 </span>
               </div>
               <div className={styles.passwordRow}>
@@ -232,16 +232,16 @@ export default function EntrancePage() {
                   autoFocus
                 />
                 <PixelButton color="#bf00ff" onClick={handlePasswordSubmit}>
-                  {lang === 'zh' ? '确认' : 'OK'}
+                  {t('entrance.confirm', lang)}
                 </PixelButton>
               </div>
               {passwordError && (
                 <motion.div className={styles.passwordErrorText} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                  {lang === 'zh' ? '❌ 密码错误，再试一次' : '❌ ACCESS DENIED'}
+                  {t('entrance.accessDenied', lang)}
                 </motion.div>
               )}
               <div className={styles.passwordHint}>
-                {lang === 'zh' ? '提示: 年份 / 赛博 / 霓虹 / 酒吧' : 'Hint: year / cyber / neon / bar'}
+                {t('entrance.passwordHint', lang)}
               </div>
             </motion.div>
           )}
